@@ -1,0 +1,10 @@
+{
+  "name": "Elektro Izklopi",
+  "content_in_root": false,
+  "render_readme": true,
+  "domains": [
+    "elektro_izklopi"
+  ],
+  "country": "SI",
+  "homeassistant": "2024.1.0"
+}

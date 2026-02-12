@@ -1,0 +1,67 @@
+{
+  "title": "Elektro Izklopi",
+  "config": {
+    "step": {
+      "user": {
+        "title": "Set up Elektro Izklopi",
+        "description": "Configure outage tracking, transformer matching and optional Gmail alerts.",
+        "data": {
+          "name": "Instance name",
+          "region": "Region",
+          "region_url": "Region URL override",
+          "update_interval_minutes": "Update interval (minutes)",
+          "transformer_name": "Transformer label",
+          "sifra_tp": "Transformer code (SifraTP)",
+          "ime_tp": "Transformer name (ImeTP fallback)",
+          "recipient": "Recipient email for this transformer",
+          "notify_on_match": "Notify on matching outages",
+          "notify_day_before": "Notify one day before outage",
+          "notify_same_day": "Notify on outage day",
+          "notification_time": "Notification time (HH:MM)",
+          "sender": "Gmail sender address",
+          "client_id": "Google OAuth Client ID",
+          "client_secret": "Google OAuth Client Secret",
+          "refresh_token": "Google OAuth Refresh Token",
+          "default_recipient": "Default recipient email"
+        }
+      }
+    },
+    "error": {
+      "transformer_required": "Set at least one transformer matcher: SifraTP or ImeTP.",
+      "gmail_fields_incomplete": "If Gmail is configured, sender/client_id/client_secret/refresh_token are all required.",
+      "schedule_required": "Enable at least one reminder timing: day-before or same-day."
+    }
+  },
+  "options": {
+    "step": {
+      "init": {
+        "title": "Edit Elektro Izklopi",
+        "description": "Update outage source, transformer matcher and Gmail settings.",
+        "data": {
+          "name": "Instance name",
+          "region": "Region",
+          "region_url": "Region URL override",
+          "update_interval_minutes": "Update interval (minutes)",
+          "transformer_name": "Transformer label",
+          "sifra_tp": "Transformer code (SifraTP)",
+          "ime_tp": "Transformer name (ImeTP fallback)",
+          "recipient": "Recipient email for this transformer",
+          "notify_on_match": "Notify on matching outages",
+          "notify_day_before": "Notify one day before outage",
+          "notify_same_day": "Notify on outage day",
+          "notification_time": "Notification time (HH:MM)",
+          "sender": "Gmail sender address",
+          "client_id": "Google OAuth Client ID",
+          "client_secret": "Google OAuth Client Secret",
+          "refresh_token": "Google OAuth Refresh Token",
+          "default_recipient": "Default recipient email"
+        }
+      }
+    },
+    "error": {
+      "transformer_required": "Set at least one transformer matcher: SifraTP or ImeTP.",
+      "gmail_fields_incomplete": "If Gmail is configured, sender/client_id/client_secret/refresh_token are all required.",
+      "schedule_required": "Enable at least one reminder timing: day-before or same-day."
+    }
+  }
+}

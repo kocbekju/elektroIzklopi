@@ -1,0 +1,11 @@
+{
+  "domain": "elektro_izklopi",
+  "name": "Elektro Izklopi",
+  "version": "0.1.0",
+  "config_flow": true,
+  "documentation": "https://github.com/kocbekju/elektroIzklopi",
+  "issue_tracker": "https://github.com/kocbekju/elektroIzklopi/issues",
+  "requirements": [],
+  "codeowners": ["@kocbekju"],
+  "iot_class": "cloud_polling"
+}

@@ -1,0 +1,46 @@
+send_google_mail:
+  name: Send Google Mail
+  description: Send an email using Gmail API credentials configured for elektro_izklopi.
+  fields:
+    manager:
+      name: Manager
+      description: Optional manager name if you run multiple elektro_izklopi platform blocks.
+      required: false
+      selector:
+        text:
+    to:
+      name: To
+      description: Recipient email address.
+      required: true
+      selector:
+        text:
+    subject:
+      name: Subject
+      description: Email subject.
+      required: true
+      selector:
+        text:
+    body:
+      name: Body
+      description: Email body text.
+      required: true
+      selector:
+        text:
+
+send_matching_alerts:
+  name: Send Matching Alerts
+  description: Send alert emails for currently due reminder windows (day-before/day-of); use force to bypass schedule checks.
+  fields:
+    manager:
+      name: Manager
+      description: Optional manager name; when omitted all configured managers are processed.
+      required: false
+      selector:
+        text:
+    force:
+      name: Force
+      description: When true, sends all current matches even if already sent before.
+      required: false
+      default: false
+      selector:
+        boolean:
