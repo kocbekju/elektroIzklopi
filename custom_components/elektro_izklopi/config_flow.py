@@ -64,7 +64,7 @@ def _form_schema(defaults: dict[str, Any]) -> vol.Schema:
             vol.Required(
                 CONF_UPDATE_INTERVAL_MINUTES,
                 default=defaults.get(CONF_UPDATE_INTERVAL_MINUTES, DEFAULT_UPDATE_MINUTES),
-            ): vol.All(int, vol.Range(min=5)),
+            ): int,
             vol.Optional(
                 CONF_TRANSFORMER_NAME, default=defaults.get(CONF_TRANSFORMER_NAME, "Home Trafo")
             ): str,
@@ -86,7 +86,7 @@ def _form_schema(defaults: dict[str, Any]) -> vol.Schema:
             vol.Required(
                 CONF_NOTIFICATION_TIME,
                 default=defaults.get(CONF_NOTIFICATION_TIME, DEFAULT_NOTIFICATION_TIME),
-            ): _validate_hhmm,
+            ): str,
             vol.Optional(CONF_SENDER, default=defaults.get(CONF_SENDER, "")): str,
             vol.Optional(CONF_CLIENT_ID, default=defaults.get(CONF_CLIENT_ID, "")): str,
             vol.Optional(CONF_CLIENT_SECRET, default=defaults.get(CONF_CLIENT_SECRET, "")): str,
@@ -149,11 +149,22 @@ def _build_entry_payload(user_input: dict[str, Any]) -> tuple[dict[str, Any], di
             CONF_NOTIFY_ON_MATCH: bool(user_input.get(CONF_NOTIFY_ON_MATCH, True)),
             CONF_NOTIFY_DAY_BEFORE: bool(user_input.get(CONF_NOTIFY_DAY_BEFORE, True)),
             CONF_NOTIFY_SAME_DAY: bool(user_input.get(CONF_NOTIFY_SAME_DAY, True)),
-            CONF_NOTIFICATION_TIME: _validate_hhmm(
-                str(user_input.get(CONF_NOTIFICATION_TIME, DEFAULT_NOTIFICATION_TIME))
-            ),
+            CONF_NOTIFICATION_TIME: str(
+                user_input.get(CONF_NOTIFICATION_TIME, DEFAULT_NOTIFICATION_TIME)
+            ).strip(),
         }
     ]
+
+    try:
+        transformers[0][CONF_NOTIFICATION_TIME] = _validate_hhmm(
+            transformers[0][CONF_NOTIFICATION_TIME]
+        )
+    except vol.Invalid:
+        errors["base"] = "invalid_notification_time"
+
+    update_interval = int(user_input[CONF_UPDATE_INTERVAL_MINUTES])
+    if update_interval < 5:
+        errors["base"] = "invalid_update_interval"
 
     if (
         not transformers[0][CONF_NOTIFY_DAY_BEFORE]
@@ -180,7 +191,7 @@ def _build_entry_payload(user_input: dict[str, Any]) -> tuple[dict[str, Any], di
         CONF_REGION: user_input[CONF_REGION],
         CONF_REGION_URL: str(user_input.get(CONF_REGION_URL, DEFAULT_REGION_URL)).strip()
         or DEFAULT_REGION_URL,
-        CONF_UPDATE_INTERVAL_MINUTES: int(user_input[CONF_UPDATE_INTERVAL_MINUTES]),
+        CONF_UPDATE_INTERVAL_MINUTES: update_interval,
         CONF_TRANSFORMERS: transformers,
     }
     if gmail_cfg:

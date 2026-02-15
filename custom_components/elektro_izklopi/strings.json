@@ -29,7 +29,9 @@
     "error": {
       "transformer_required": "Set at least one transformer matcher: SifraTP or ImeTP.",
       "gmail_fields_incomplete": "If Gmail is configured, sender/client_id/client_secret/refresh_token are all required.",
-      "schedule_required": "Enable at least one reminder timing: day-before or same-day."
+      "schedule_required": "Enable at least one reminder timing: day-before or same-day.",
+      "invalid_notification_time": "Notification time must be in HH:MM format (24h).",
+      "invalid_update_interval": "Update interval must be at least 5 minutes."
     }
   },
   "options": {
@@ -61,7 +63,9 @@
     "error": {
       "transformer_required": "Set at least one transformer matcher: SifraTP or ImeTP.",
       "gmail_fields_incomplete": "If Gmail is configured, sender/client_id/client_secret/refresh_token are all required.",
-      "schedule_required": "Enable at least one reminder timing: day-before or same-day."
+      "schedule_required": "Enable at least one reminder timing: day-before or same-day.",
+      "invalid_notification_time": "Notification time must be in HH:MM format (24h).",
+      "invalid_update_interval": "Update interval must be at least 5 minutes."
     }
   }
 }
