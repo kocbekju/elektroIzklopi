@@ -85,6 +85,31 @@ If Gmail is partially filled, config is rejected until all required fields are p
    - `https://www.googleapis.com/auth/gmail.send`
 7. Paste credentials into integration config.
 
+### Generate `refresh_token` (OAuth Playground, step-by-step)
+
+1. In Google Cloud Console:
+   - open **APIs & Services -> OAuth consent screen**
+   - publish/test app as needed and add your Google account as test user (if app is in testing mode)
+2. Open **APIs & Services -> Credentials** and create **OAuth client ID** (Web application).
+3. Add this redirect URI to that OAuth client:
+   - `https://developers.google.com/oauthplayground`
+4. Copy `client_id` and `client_secret`.
+5. Open OAuth Playground:
+   - `https://developers.google.com/oauthplayground`
+6. Click gear icon (top-right), enable **Use your own OAuth credentials**.
+7. Paste your `client_id` and `client_secret`.
+8. In Step 1 scopes, add:
+   - `https://www.googleapis.com/auth/gmail.send`
+9. Click **Authorize APIs** and sign in with the Gmail account that will send emails.
+10. Click **Exchange authorization code for tokens**.
+11. Copy the **Refresh token** value.
+12. In Home Assistant integration fields set:
+   - `sender`: same Gmail account used above
+   - `client_id`: from Google Cloud
+   - `client_secret`: from Google Cloud
+   - `refresh_token`: from OAuth Playground
+   - `default_recipient`: your destination email (optional but recommended)
+
 ## What gets created in Home Assistant
 
 ### Sensors
@@ -139,6 +164,35 @@ Go to:
 - No matching outages:
   - verify `SifraTP` exactly matches feed value
   - if using `ImeTP`, exact name match is required
+
+## How to find `sifra_tp`
+
+`sifra_tp` is the transformer code in feed field `SifraTP`. Use one of these methods.
+
+### Method A: quick browser check
+
+1. Open region feed URL in browser, for example:
+   - `https://emspletnestoritve.azurewebsites.net/Izklopi/Mariborokolica.json`
+2. Search for your known transformer name (`ImeTP`) or location text in `RadioObjava`.
+3. Read the nearby `SifraTP` value and use it in integration config.
+
+### Method B: command-line filter
+
+If you have `jq` available:
+
+```bash
+curl -sS "https://emspletnestoritve.azurewebsites.net/Izklopi/Mariborokolica.json" \
+| jq -r '.Izklopi.Izklop[] | [.ImeTP, .SifraTP, .ImeIzvoda, .RadioObjava] | @tsv'
+```
+
+Then filter for your area/street/transformer name and copy `SifraTP`.
+
+### Method C: from Home Assistant sensor attributes
+
+1. Configure integration temporarily with `ime_tp`.
+2. Open Developer Tools -> States and find your Elektro sensor.
+3. In `matching_outages`, inspect entries and copy `SifraTP`.
+4. Switch config to `sifra_tp` for reliable matching.
 
 ## Notes
 
